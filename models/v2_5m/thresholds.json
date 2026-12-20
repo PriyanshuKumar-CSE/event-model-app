@@ -1,0 +1,17 @@
+{
+ "thresholds_nats": {
+  "stalled": 4.962,
+  "little_work": 3.43,
+  "too_fast": 3.708,
+  "surprise": 6.12
+ },
+ "as_probability": {
+  "stalled": "0.7%",
+  "little_work": "3.2%",
+  "too_fast": "2.5%",
+  "surprise": "0.22%"
+ },
+ "how": "99.5% quantile of each signal over normal tasks",
+ "data": "sim_v2, first 40 validation sites, 2805 normal tasks of 2912",
+ "made": "2026-12-20"
+}

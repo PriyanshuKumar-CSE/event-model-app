@@ -1,0 +1,64 @@
+# Simulator settings for dataset "sim_v2": sim_v1 with 3x the sites (6,000) and a new seed (code 0.4.0).
+# Measured real figures are not here: they are in src/eventmodel/sim/calibration.py, with their source.
+# Values marked PLACEHOLDER are guesses until the team gives real ones.
+name: sim_v2
+seed: 2
+
+period:
+  start: "2025-01-01"
+  days: 540                         # 18 months, so two monsoons
+working_hours: [6, 18]              # local time (IST)
+weekly_off: [sunday]
+monsoon: {months: [7, 8, 9], slowdown: 0.6}     # PLACEHOLDER: share of normal work pace
+
+sites:
+  count: 6000
+  length_km_median: 5.0             # PLACEHOLDER (survey lengths are not in phyOS)
+  crew_choices: [4, 5, 6, 8, 10]
+  machine_choices: [1, 2, 3]
+  survey_interval_days: [30, 90]    # how often a road is surveyed for defects
+  defect_clusters_per_km: 2.0       # PLACEHOLDER, scaled by each road's hidden condition
+  isolated_defects_per_km: 10.0     # PLACEHOLDER
+  cluster_size_p: 0.12              # cluster size = 1 + geometric(p): mean about 8 defects
+  defect_spacing_m: 6.0             # mean gap between defects in a cluster
+
+policy:                             # maintenance policy v0 (workorder notebook)
+  cluster_gap_m: 20
+  min_defects: 5
+  density_per_100m: {high: 25, medium: 15}   # PLACEHOLDER priority thresholds
+
+due_days_by_priority: {high: 3, medium: 7, low: 14}   # PLACEHOLDER until the team sets SLAs
+
+behaviour:                          # all PLACEHOLDER, tuned to look plausible
+  assign_delay_hours_median: {high: 4, medium: 12, low: 24}
+  start_delay_days_median: {high: 0.5, medium: 1.5, low: 3.0}
+  work_minutes_per_defect:          # for a crew of 6
+    pothole_patching: 15
+    crack_sealing: 12
+    ravelling_treatment: 10
+    edge_repair: 20
+    rut_depression_correction: 30
+  same_day_second_visit: 0.3
+  work_day_probability: 0.75        # chance of a visit on a working day, times contractor reliability
+  report_delay_minutes_max: 180
+  verify_delay_hours_median: 18
+  reject_probability: 0.05          # plus 0.1 x (1 - reliability)
+  indeterminate_probability: 0.03
+  escalate_probability: 0.5
+  escalate_after_due_days: [1, 4]
+  cancel_after_days: 45
+  cancel_probability: 0.7
+  duplicate_cancel_probability: 0.01
+  primary_contractor_share: 0.8
+
+contractors:
+  sites_per_contractor: 8
+  weak_share: 0.15
+  strong_reliability_beta: [18, 2]  # mean 0.90
+  weak_reliability_beta: [6, 3]     # mean 0.67
+
+anomalies:
+  rate: 0.04                        # share of tasks with one injected anomaly
+  mix: {A1_stalled: 0.35, A2_done_no_evidence: 0.25, A3_too_fast: 0.2, A5_odd_sequence: 0.1, A6_reject_loop: 0.1}
+
+split: {train: 0.8, val: 0.1, test: 0.1}   # by site

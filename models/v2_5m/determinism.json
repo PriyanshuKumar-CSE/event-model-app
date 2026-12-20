@@ -1,0 +1,6 @@
+{
+ "onnx_repeat_identical": true,
+ "max_abs_diff_vs_pytorch": 2.09808349609375e-05,
+ "tasks_checked": 50,
+ "sha256": "90d1aa3aacf2d7d346862bf3ba8208f800d1b356651ab2c12508a82785652227"
+}

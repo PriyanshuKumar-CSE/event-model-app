@@ -1,0 +1,36 @@
+version: v2_5m
+model_preset: small_5m
+data: sim_v2
+overrides:
+  train.epochs: 10
+code_version: 0.4.0
+model:
+  name: small_5m
+  field_transformer:
+    width: 128
+    layers: 2
+    heads: 4
+  sequence_transformer:
+    width: 256
+    layers: 6
+    heads: 4
+    max_events: 128
+    attention: full
+  heads:
+  - next_event
+  - time_to_next
+  - next_evidence
+  - time_to_done
+  - work_at_done
+  time_bins: 32
+  train:
+    seed: 1
+    precision: fp32
+    batch_size: 256
+    epochs: 10
+    lr: 0.0006
+    warmup_steps: 300
+    weight_decay: 0.1
+    site_id_dropout: 0.3
+    checkpoint_every: 500
+    eval_every: 1000
